@@ -92,11 +92,6 @@ A network of Telegram bots covering moderation, music, games and social interact
     <img src="https://img.shields.io/badge/freeCodeCamp-Foundational%20C%23%20with%20Microsoft-0a0a23?style=for-the-badge&logo=freecodecamp&logoColor=white" alt="Foundational C# Certification with Microsoft from freeCodeCamp" />
   </a>
 </p>
-<p>
-  <a href="https://www.credly.com/badges/0c81b444-4779-4476-ac05-e5d35d39dc4b/public_url">
-    <img src="https://img.shields.io/badge/MongoDB-CRUD%20Operations-00684A?style=for-the-badge&logo=mongodb&logoColor=white" alt="Insignia CRUD Operations in MongoDB" />
-  </a>
-</p>
 
 ### MongoDB
 <p>
@@ -113,6 +108,13 @@ A network of Telegram bots covering moderation, music, games and social interact
   </a>
   <a href="https://www.credly.com/badges/8713736b-f092-4dfb-9ee3-a6cc08f4ab51/public_url">
     <img src="https://img.shields.io/badge/MongoDB-Aggregation%20Fundamentals-00684A?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB Aggregation Fundamentals badge" />
+  </a>
+</p>
+
+### Harvard CS50
+<p>
+  <a href="https://cs50.harvard.edu/certificates/a337edb5-436d-45df-97e0-f5324645d17c">
+    <img src="https://img.shields.io/badge/Harvard%20CS50-Cybersecurity-A51C30?style=for-the-badge" alt="Harvard CS50 Cybersecurity Certificate" />
   </a>
 </p>
 
