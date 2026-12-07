@@ -1,17 +1,17 @@
 <div align="center">
- 
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c5ce7,100:26A5E4&height=180&section=header&text=Ronny&fontSize=60&fontColor=ffffff&animation=fadeIn" />
- 
+
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&center=true&width=500&lines=Backend+developer;Telegram+bots+en+producci%C3%B3n;Node.js+%26+Python" />
- 
+
 <img src="https://skillicons.dev/icons?i=python,nodejs,mongodb,postgres,linux,js,html,css" />
- 
+
 **🌐 Idioma:** Español · [English](README.en.md)
- 
+
 </div>
- 
+
 Backend developer autodidacta en Guayaquil, Ecuador. Programo, despliego y mantengo bots de Telegram en producción: desde el código hasta el servidor.
- 
+
 ## Stack
 - **Python:** Pyrogram, Kurigram, Telethon, PyTgCalls
 - **Node.js:** Telegraf
@@ -20,10 +20,10 @@ Backend developer autodidacta en Guayaquil, Ecuador. Programo, despliego y mante
 - **Infraestructura:** VPS Linux, despliegue, respaldos y monitoreo
 - **Cloudflare:** Workers, KV, D1 y Cron Triggers
 - **Frontend:** HTML, CSS, JavaScript
- 
+
 ## Darkangel Bots
 Red de bots de Telegram con moderación, música, juegos e interacción social. Mantengo yo solo los bots, los servidores y el sitio web.
- 
+
 | Bot | Qué hace | Lo que hice |
 |---|---|---|
 | [Akami](https://t.me/AkamiXbot) · [Docs](https://darkangelbots.dev/akami/akami) | Moderación y administración de grupos | Reescritura asíncrona de [FallenRobot](https://github.com/AnonymousX1025/FallenRobot) (MIT): roles por grupo, antiflood, federaciones y chatbot con IA |
@@ -35,9 +35,9 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
 | [Vesta](https://t.me/Orusvesta_bot) · [Docs](https://darkangelbots.dev/vesta/vesta) | Horóscopo diario y carta natal | Miniapp en 4 idiomas, carta natal con cálculo astronómico propio, astrólogo con IA con cuotas validadas en el servidor |
 | [Puchu](https://t.me/Puchuflusbot) · [Docs](https://darkangelbots.dev/puchu/puchu) | Juegos y economía | Código recibido; lo mantengo y desarrollo: juegos por turnos, tienda, rankings y apuestas del Mundial 2026 |
 | [Vorath](https://t.me/Vorath_bot) | Biblioteca de juegos retro | Miniapp de Telegram con `/arcade`, modo ligero para gama baja, respaldos y actualización desde el chat |
- 
+
 > En varios bots la idea y el diseño son de otras personas del equipo; la programación y el servidor son míos. Puchu lo recibí ya creado y me encargo de su mantenimiento y mejoras.
- 
+
 ## Lo más destacado
 - **Monitoreo propio en Cloudflare** (Workers, KV, D1, Cron) dentro del plan gratuito: heartbeat, detección de bucles de reinicio, historial de disponibilidad y [panel público](https://darkangelbots.dev/estado)
 - **Datos consistentes:** transacciones en MongoDB, actualizaciones atómicas y bloqueos por usuario para evitar apuestas, anuncios y cuotas cobrados dos veces
@@ -45,23 +45,23 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
 - **Resiliencia:** respaldos automáticos, cierre ordenado y partidas que se retoman tras un reinicio
 - **IA con respaldo:** cadena de proveedores con rotación de claves y salto automático cuando uno falla
 - **Migración de MongoDB Atlas a un servidor propio** y API separada en una red privada (Mephisto Ryu)
- 
+
 📄 **[Ver detalle técnico completo y problemas resueltos →](PROYECTOS.md)**
- 
+
 <div align="center">
- 
+
 <a href="https://darkangelbots.dev/estado"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdarkangelbots.dev%2Fstatus.json&query=%24.activos&label=Bots%20activos&color=2ecc71&style=for-the-badge&logo=statuspage&logoColor=white" /></a>
- 
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ronnypro1/ronnypro1/output/snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ronnypro1/ronnypro1/output/snake.svg" />
   <img alt="Gráfico de contribuciones animado" src="https://raw.githubusercontent.com/ronnypro1/ronnypro1/output/snake.svg" />
 </picture>
- 
+
 </div>
- 
+
 > Mi código de producción está en repos privados. Si eres reclutador o estás evaluando mi trabajo, escríbeme y te doy acceso de lectura.
- 
+
 ## Certificaciones
 <p>
   <a href="https://www.freecodecamp.org/espanol/certification/rn_ny/responsive-web-design-v9">
@@ -92,7 +92,7 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
     <img src="https://img.shields.io/badge/freeCodeCamp-Fundamentos%20de%20C%23%20con%20Microsoft-0a0a23?style=for-the-badge&logo=freecodecamp&logoColor=white" alt="Certificación de Fundamentos de C# con Microsoft en freeCodeCamp" />
   </a>
 </p>
- 
+
 ### MongoDB
 <p>
   <a href="https://www.credly.com/badges/0c81b444-4779-4476-ac05-e5d35d39dc4b/public_url">
@@ -110,22 +110,21 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
     <img src="https://img.shields.io/badge/MongoDB-Aggregation%20Fundamentals-00684A?style=for-the-badge&logo=mongodb&logoColor=white" alt="Insignia MongoDB Aggregation Fundamentals" />
   </a>
 </p>
- 
+
 ### Harvard CS50
 <p>
   <a href="https://cs50.harvard.edu/certificates/a337edb5-436d-45df-97e0-f5324645d17c">
     <img src="https://img.shields.io/badge/Harvard%20CS50-Cybersecurity-A51C30?style=for-the-badge" alt="Certificado CS50 Cybersecurity de Harvard" />
   </a>
 </p>
- 
+
 ## Contacto
 <div align="center">
- 
+
 <a href="https://darkangelbots.dev/"><img src="https://img.shields.io/badge/Web-darkangelbots.dev-6c5ce7?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 <a href="https://t.me/darkangeldev"><img src="https://img.shields.io/badge/Telegram-@darkangeldev-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" /></a>
 <a href="mailto:contacto@darkangelbots.dev"><img src="https://img.shields.io/badge/Email-contacto@darkangelbots.dev-ea4335?style=for-the-badge&logo=gmail&logoColor=white" /></a>
- 
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=100&section=footer" />
- 
+
 </div>
- 
