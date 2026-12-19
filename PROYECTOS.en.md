@@ -1,12 +1,12 @@
 # Technical details of my projects
 
-**🌐 Language:** [Español](README.en.md) · English
+**🌐 Language:** [Español](PROYECTOS.md) · English
 
-[← Back to profile](README.md)
+[← Back to profile](README.en.md)
 
 What each bot includes, how it is built, and the real problems I solved. My production code lives in private repos; if you want to review it, write to me at [@darkangeldev](https://t.me/darkangeldev) and I will give you read access.
 
-**Index:** [Akami](#akami) · [Bocchi Music](#bocchi-music) · [Diosa Moon](#diosa-moon) · [Mephisto Ryu](#mephisto-ryu) · [Vesta](#vesta) · [Puchu](#puchu) · [Moon Confesiones](#moon-confesiones) · [Monitoring](#monitoring-and-bot-status) · [Vorath](#vorath)
+**Index:** [Akami](#akami) · [Bocchi Music](#bocchi-music) · [Diosa Moon](#diosa-moon) · [Mephisto Ryu](#mephisto-ryu) · [Vesta](#vesta) · [Sayomi Whisper](#sayomi-whisper) · [Puchu](#puchu) · [Moon Confesiones](#moon-confesiones) · [Monitoring](#monitoring-and-bot-status) · [Vorath](#vorath)
 
 ---
 
@@ -131,7 +131,8 @@ Role-playing game with economy and rituals. [Documentation](https://darkangelbot
 ---
 
 ## Vesta
-Daily horoscope and natal chart in a Telegram mini app. [Documentation](https://darkangelbots.dev/vesta/vesta)
+
+I migrated Vesta’s Telegram bot and mini app API from Python to **Go**. [Documentation](https://darkangelbots.dev/vesta/vesta)
 
 ### What it includes
 - **Horoscope mini app:** today, week and month for the 12 signs in Spanish, English, Italian and French, with an animated background and a light mode that turns on by itself on low-end devices
@@ -140,10 +141,12 @@ Daily horoscope and natal chart in a Telegram mini app. [Documentation](https://
 - **Compatibility, astral profile and natal chart:** prompts are built on the server with validated data, and JSON responses are validated and shared through a cache between users
 - **Natal chart computed on the client:** positions of the Sun, Moon and planets using Kepler's equation, the ascendant from the city and time, and an SVG zodiac wheel
 - **Rewarded ads (Monetag):** extra queries for watching an ad, with the reward decided by the server and not by the client
-- **Bot:** `/vesta` opens the mini app, 12 per-sign quote commands with a no-repeat pool, `/topsignos` with a weekly ranking (group or global), and anonymous confessions with a card generated with Pillow, in free mode or with approval
+- `/vesta` opens the mini app. Each of the 12 signs has a command that cycles through quotes without repeating them. `/topsignos` shows weekly group or global rankings.
+- The bot renders anonymous confession cards in Go using `gg` and FreeType. Authors preview their cards in private. Groups can publish directly or require approval.
 
 ### Architecture
-- **Bot and API in the same process:** Pyrogram (Kurigram) and an aiohttp server share the event loop
+- **Go backend** · The Telegram bot and the `net/http` API run in one process and share a MongoDB client.
+- **Command menus** · At startup, Vesta checks Telegram’s command lists for private chats, groups, group admins and the owner. Updated lists are synced in the background. The menus support Spanish, English, Portuguese and Italian.
 - **Mini app authentication:** HMAC verification of Telegram's signed `initData`, with expiration
 - **AI provider chain:** Groq → Gemini → OpenRouter, with key rotation, cooldown on rate limits and a quick jump to the next provider
 - **Operations:** automatic backups every 30 minutes with a daily copy, heartbeat to my site and a startup event to detect restart loops
@@ -160,6 +163,27 @@ Daily horoscope and natal chart in a Telegram mini app. [Documentation](https://
 - **Malformed AI responses:** I extract the JSON even when it comes wrapped in markdown or surrounding text, and validate types, ranges and lengths before saving it
 - **Double `/start` with confessions:** the confessions deep link stops the message from propagating so the `/start` with the GIF does not arrive as well
 - **Stable weekly ranking:** `/topsignos` is generated with a seed derived from the scope and the week, and stored with a conditional insert to avoid races
+
+---
+
+## Sayomi Whisper
+
+I rewrote this Telegram bot in **Rust**. Users can send a whisper from the chat they’re already in and choose who can read it. [Documentation](https://darkangelbots.dev/sayomi/sayomi)
+
+### What it includes
+
+- Inline whispers for a specific recipient or anyone in the chat, with read receipts and optional one-time viewing.
+- A Spanish and English interface with shortcuts to recent contacts.
+
+### Architecture
+
+- **Tokio and Frankenstein** handle Telegram updates asynchronously. While the user types, Moka holds draft whispers in memory. The bot saves a whisper to MongoDB when Telegram confirms the user selected it.
+- **Message expiration** uses a MongoDB TTL index. Each whisper has an expiration time set 24 hours after it is saved.
+
+### Problems I solved
+
+- **Simultaneous reads** · For one-time whispers, the bot checks who can read the message, then retrieves and removes it in a single MongoDB operation (`find_one_and_delete`). If two eligible readers tap at once, only one gets the text.
+- **Duplicate read receipts** · A conditional update records the first read. Opening the same whisper again leaves the original receipt intact.
 
 ---
 

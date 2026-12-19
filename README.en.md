@@ -2,9 +2,9 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c5ce7,100:26A5E4&height=180&section=header&text=Ronny&fontSize=60&fontColor=ffffff&animation=fadeIn" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&center=true&width=500&lines=Backend+developer;Telegram+bots+in+production;Node.js+%26+Python" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&center=true&width=500&lines=Backend+developer;Telegram+bots+in+production;Go+%C2%B7+Rust+%C2%B7+Python+%C2%B7+Node.js" />
 
-<img src="https://skillicons.dev/icons?i=python,nodejs,mongodb,postgres,linux,js,html,css" />
+<img src="https://skillicons.dev/icons?i=go,rust,python,nodejs,mongodb,postgres,linux,js,html,css" alt="Go, Rust, Python, Node.js, MongoDB, PostgreSQL, Linux, JavaScript, HTML, CSS" />
 
 **🌐 Language:** [Español](README.md) · English
 
@@ -13,6 +13,9 @@
 Self-taught backend developer based in Guayaquil, Ecuador. I build, deploy and maintain Telegram bots in production: from the code to the server.
 
 ## Stack
+
+- **Go** · [Vesta](PROYECTOS.en.md#vesta) · Telegram Bot API, `net/http`, MongoDB Go Driver, gg
+- **Rust** · [Sayomi Whisper](PROYECTOS.en.md#sayomi-whisper) · Tokio, Frankenstein, Serde, MongoDB Rust Driver
 - **Python:** Pyrogram, Kurigram, Telethon, PyTgCalls
 - **Node.js:** Telegraf
 - **Databases:** MongoDB, PostgreSQL
@@ -28,11 +31,11 @@ A network of Telegram bots covering moderation, music, games and social interact
 |---|---|---|
 | [Akami](https://t.me/AkamiXbot) · [Docs](https://darkangelbots.dev/akami/akami) | Group moderation and administration | Async rewrite of [FallenRobot](https://github.com/AnonymousX1025/FallenRobot) (MIT): per-group roles, antiflood, federations and an AI chatbot |
 | [Bocchi Music](https://t.me/BocchiXmusicbot) · [Docs](https://darkangelbots.dev/bocchi/bocchi) | Music and video in group voice chats | Rewrite of [AnonXMusic](https://github.com/AnonymousX1025/AnonXMusic) (MIT): up to 5 assistant accounts, resource limits for a shared VPS, backups and monitoring |
-| [Sayomi Whisper](https://t.me/SayomiXwhisperbot) · [Docs](https://darkangelbots.dev/sayomi/sayomi) | Whispered messages and privacy | Plugin-based architecture, inline mode, Spanish and English |
+| [Sayomi Whisper](https://t.me/SayomiXwhisperbot) · [Docs](https://darkangelbots.dev/sayomi/sayomi) | Whispers and privacy in Telegram chats | I rewrote the bot in **Rust** with inline mode, read receipts and view-once messages. |
 | [Diosa Moon](https://t.me/Diosamoonbot) · [Docs](https://darkangelbots.dev/diosamoon/diosamoon) | Community with games and birthdays | Quiz-based lineages with rankings, per-timezone birthdays, games that resume after restarts |
 | [Moon Confesiones](https://t.me/MoonConfesiones_bot) · [Docs](https://darkangelbots.dev/moonconfesiones/moonconfesiones) | Anonymous confessions with moderation | Admin approval flow, media with quote support, Telegram Stars donations, daily backups |
 | [Mephisto Ryu](https://t.me/MephistoRyu_Bot) · [Docs](https://darkangelbots.dev/mephisto/mephisto) | Role-play game with an economy | Economy, 20+ multiplayer games, mini apps, a custom API on a separate server, migration from MongoDB Atlas to a self-hosted server |
-| [Vesta](https://t.me/Orusvesta_bot) · [Docs](https://darkangelbots.dev/vesta/vesta) | Daily horoscope and birth chart | 4-language mini app, birth chart with custom astronomical calculations, AI astrologer with server-validated quotas |
+| [Vesta](https://t.me/Orusvesta_bot) · [Docs](https://darkangelbots.dev/vesta/vesta) | Horoscopes and birth charts | I rewrote the bot and API in **Go**. The four-language mini app uses custom astronomical calculations and includes an AI astrologer. |
 | [Puchu](https://t.me/Puchuflusbot) · [Docs](https://darkangelbots.dev/puchu/puchu) | Games and economy | Inherited codebase that I maintain and develop: turn-based games, shop, rankings and World Cup 2026 betting |
 | [Vorath](https://t.me/Vorath_bot) | Retro game library | Telegram mini app opened with `/arcade`, lightweight mode for low-end devices, backups and in-chat updates |
 

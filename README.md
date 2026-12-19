@@ -2,9 +2,9 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6c5ce7,100:26A5E4&height=180&section=header&text=Ronny&fontSize=60&fontColor=ffffff&animation=fadeIn" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&center=true&width=500&lines=Backend+developer;Telegram+bots+en+producci%C3%B3n;Node.js+%26+Python" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1200&center=true&width=500&lines=Backend+developer;Telegram+bots+en+producci%C3%B3n;Go+%C2%B7+Rust+%C2%B7+Python+%C2%B7+Node.js" />
 
-<img src="https://skillicons.dev/icons?i=python,nodejs,mongodb,postgres,linux,js,html,css" />
+<img src="https://skillicons.dev/icons?i=go,rust,python,nodejs,mongodb,postgres,linux,js,html,css" alt="Go, Rust, Python, Node.js, MongoDB, PostgreSQL, Linux, JavaScript, HTML, CSS" />
 
 **🌐 Idioma:** Español · [English](README.en.md)
 
@@ -13,6 +13,9 @@
 Backend developer autodidacta en Guayaquil, Ecuador. Programo, despliego y mantengo bots de Telegram en producción: desde el código hasta el servidor.
 
 ## Stack
+
+- **Go** · [Vesta](PROYECTOS.md#vesta) · Telegram Bot API, `net/http`, MongoDB Go Driver, gg
+- **Rust** · [Sayomi Whisper](PROYECTOS.md#sayomi-whisper) · Tokio, Frankenstein, Serde, MongoDB Rust Driver
 - **Python:** Pyrogram, Kurigram, Telethon, PyTgCalls
 - **Node.js:** Telegraf
 - **Bases de datos:** MongoDB, PostgreSQL
@@ -28,11 +31,11 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
 |---|---|---|
 | [Akami](https://t.me/AkamiXbot) · [Docs](https://darkangelbots.dev/akami/akami) | Moderación y administración de grupos | Reescritura asíncrona de [FallenRobot](https://github.com/AnonymousX1025/FallenRobot) (MIT): roles por grupo, antiflood, federaciones y chatbot con IA |
 | [Bocchi Music](https://t.me/BocchiXmusicbot) · [Docs](https://darkangelbots.dev/bocchi/bocchi) | Música y video en llamadas de voz | Reescritura de [AnonXMusic](https://github.com/AnonymousX1025/AnonXMusic) (MIT): hasta 5 asistentes, límites de recursos para un VPS compartido, respaldos y monitoreo |
-| [Sayomi Whisper](https://t.me/SayomiXwhisperbot) · [Docs](https://darkangelbots.dev/sayomi/sayomi) | Mensajes susurrados y privacidad | Arquitectura por plugins, modo inline, español e inglés |
+| [Sayomi Whisper](https://t.me/SayomiXwhisperbot) · [Docs](https://darkangelbots.dev/sayomi/sayomi) | Susurros y privacidad en chats de Telegram | Reescribí el bot en **Rust** con modo inline, confirmaciones de lectura y mensajes de un solo uso. |
 | [Diosa Moon](https://t.me/Diosamoonbot) · [Docs](https://darkangelbots.dev/diosamoon/diosamoon) | Comunidad con juegos y cumpleaños | Linajes con quiz y rankings, cumpleaños por zona horaria, juegos que se reanudan tras reinicios |
 | [Moon Confesiones](https://t.me/MoonConfesiones_bot) · [Docs](https://darkangelbots.dev/moonconfesiones/moonconfesiones) | Confesiones anónimas con moderación | Aprobación por admins, multimedia con citas, donaciones con Telegram Stars, respaldos diarios |
 | [Mephisto Ryu](https://t.me/MephistoRyu_Bot) · [Docs](https://darkangelbots.dev/mephisto/mephisto) | Juego de rol con economía | Economía, +20 juegos multijugador, miniapps, API propia en servidor aparte, migración de MongoDB Atlas a servidor propio |
-| [Vesta](https://t.me/Orusvesta_bot) · [Docs](https://darkangelbots.dev/vesta/vesta) | Horóscopo diario y carta natal | Miniapp en 4 idiomas, carta natal con cálculo astronómico propio, astrólogo con IA con cuotas validadas en el servidor |
+| [Vesta](https://t.me/Orusvesta_bot) · [Docs](https://darkangelbots.dev/vesta/vesta) | Horóscopos y cartas natales | Reescribí el bot y la API en **Go**. La miniapp en cuatro idiomas incluye cálculos astronómicos propios y un astrólogo con IA. |
 | [Puchu](https://t.me/Puchuflusbot) · [Docs](https://darkangelbots.dev/puchu/puchu) | Juegos y economía | Código recibido; lo mantengo y desarrollo: juegos por turnos, tienda, rankings y apuestas del Mundial 2026 |
 | [Vorath](https://t.me/Vorath_bot) | Biblioteca de juegos retro | Miniapp de Telegram con `/arcade`, modo ligero para gama baja, respaldos y actualización desde el chat |
 
