@@ -45,47 +45,7 @@ A network of Telegram bots covering moderation, music, games and social interact
 
 I designed and operate a distributed monitoring system across four Linux VPS instances. Heartbeat v2 health signals come from real application and Telegram connectivity checks, rather than relying solely on whether a process exists.
 
-```mermaid
-flowchart TD
-    VPS["4 Linux VPS<br/>Go · Rust · Python · Node.js<br/>PM2 / Screen"]
-    V2["8 bots · Heartbeat v2"]
-    V1["2 bots · KV status source"]
-    GIT["GitHub · reviewed changes"]
-    WORKER["Cloudflare Workers · Heartbeat API"]
-    D1[("D1 · latest valid observation")]
-    KV[("KV · legacy + maintenance")]
-    STATE["Hybrid status resolver"]
-    WEB["Public status page"]
-    CRON["Cron · publishes changes only"]
-    TG["Telegram · pinned status message"]
-    EDITOR["Premium emoji reconciliation<br/>Same message · rate-limit backoff"]
-
-    VPS --> V2
-    VPS --> V1
-    V2 --> WORKER
-    V1 --> WORKER
-    GIT -->|Automatic Worker deploy| WORKER
-    WORKER -->|v2| D1
-    WORKER -->|v1| KV
-    D1 --> STATE
-    KV --> STATE
-    STATE --> WEB
-    STATE --> CRON
-    CRON --> TG
-    TG -->|"MTProto edit event"| EDITOR
-    EDITOR -.-> TG
-
-    classDef runtime fill:#4338ca,stroke:#a5b4fc,color:#fff
-    classDef cloud fill:#9a3412,stroke:#fdba74,color:#fff
-    classDef data fill:#166534,stroke:#86efac,color:#fff
-    classDef output fill:#075985,stroke:#7dd3fc,color:#fff
-    classDef control fill:#374151,stroke:#9ca3af,color:#fff
-    class VPS,V2,V1 runtime
-    class WORKER,STATE,CRON cloud
-    class D1,KV data
-    class WEB,TG,EDITOR output
-    class GIT control
-```
+![Animated Heartbeat v2 infrastructure map](assets/heartbeat-v2-en.svg)
 
 | Metric | Implementation |
 |---|---|

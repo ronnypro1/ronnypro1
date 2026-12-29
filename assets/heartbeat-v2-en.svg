@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590" role="img" aria-labelledby="title desc">
+<title id="title">Heartbeat v2 · Production infrastructure</title><desc id="desc">Illustrative animated diagram of four Linux VPS nodes sending application health signals via Cloudflare Workers to D1 and KV, resolving status for a public web page and a Telegram channel. The Premium editor reconciles emojis on the same message.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b31"/><stop offset="1" stop-color="#07111d"/></linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15253a"/><stop offset="1" stop-color="#0d1a2b"/></linearGradient>
+  <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263b52"/><stop offset="1" stop-color="#102033"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#204762" stop-opacity=".35"/><stop offset="1" stop-color="#204762" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#55738e" stroke-opacity=".105" stroke-width="1"/></pattern>
+  <marker id="mint" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#42e6b0"/></marker><marker id="violet" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#a99afb"/></marker><marker id="amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#ffad6b"/></marker><marker id="blue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#69c9fa"/></marker>
+</defs>
+<style>
+text { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; }
+.flow { animation: signal-flow 1.65s linear infinite; }
+.led { animation: led-pulse 2.5s ease-in-out infinite; }
+@keyframes signal-flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -34; } }
+@keyframes led-pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) { .flow,.led { animation: none; } }
+</style>
+<rect width="1120" height="590" rx="24" fill="url(#bg)"/>
+<rect x="1" y="1" width="1118" height="588" rx="23" fill="url(#grid)" stroke="#36516e" stroke-opacity=".8"/>
+<ellipse cx="555" cy="306" rx="510" ry="285" fill="url(#halo)"/>
+<!-- Header -->
+<circle cx="36" cy="35" r="5" fill="#42e6b0"/>
+<text x="51" y="40" font-size="13" fill="#9ab8d5" font-weight="700" letter-spacing="1.6">DARKANGELBOTS / INFRASTRUCTURE</text>
+<text x="30" y="83" font-size="38" fill="#f4f8ff" font-weight="750" >Heartbeat v2</text>
+<text x="32" y="110" font-size="18" fill="#a6b9ce" font-weight="500" >Distributed health monitoring</text>
+<rect x="894" y="31" width="196" height="42" rx="21" fill="#113a35" stroke="#285b52" />
+<circle cx="914" cy="52" r="4.5" fill="#42e6b0" class="led"/>
+<text x="929" y="58" font-size="15" fill="#42e6b0" font-weight="750" >HYBRID MODE</text>
+<path d="M30 132H1090" stroke="#2b4058"/>
+<!-- Connection layers behind cards -->
+<path d="M312 399H329V188H383" fill="none" stroke="#42e6b0" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 399H329V188H383" fill="none" stroke="#42e6b0" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/><path class="flow" d="M312 399H329V188H383" fill="none" stroke="#42e6b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.2s"/>
+<path d="M312 464H348V219H383" fill="none" stroke="#a99afb" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M312 464H348V219H383" fill="none" stroke="#a99afb" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/><path class="flow" d="M312 464H348V219H383" fill="none" stroke="#a99afb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.8s"/>
+<path d="M535 145V152" fill="none" stroke="#ffad6b" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M535 145V152" fill="none" stroke="#ffad6b" stroke-opacity=".75" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/><path class="flow" d="M535 145V152" fill="none" stroke="#ffad6b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.5s"/>
+<path d="M455 254V303" fill="none" stroke="#42e6b0" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M455 254V303" fill="none" stroke="#42e6b0" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/><path class="flow" d="M455 254V303" fill="none" stroke="#42e6b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.4s"/>
+<path d="M615 254V303" fill="none" stroke="#a99afb" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M615 254V303" fill="none" stroke="#a99afb" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/><path class="flow" d="M615 254V303" fill="none" stroke="#a99afb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.9s"/>
+<path d="M455 414V460" fill="none" stroke="#42e6b0" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M455 414V460" fill="none" stroke="#42e6b0" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#mint)"/><path class="flow" d="M455 414V460" fill="none" stroke="#42e6b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.7s"/>
+<path d="M615 414V460" fill="none" stroke="#a99afb" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M615 414V460" fill="none" stroke="#a99afb" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/><path class="flow" d="M615 414V460" fill="none" stroke="#a99afb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-1.2s"/>
+<path d="M688 497H742V202H794" fill="none" stroke="#69c9fa" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M688 497H742V202H794" fill="none" stroke="#69c9fa" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/><path class="flow" d="M688 497H742V202H794" fill="none" stroke="#69c9fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.4s"/>
+<path d="M742 351H794" fill="none" stroke="#69c9fa" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M742 351H794" fill="none" stroke="#69c9fa" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/><path class="flow" d="M742 351H794" fill="none" stroke="#69c9fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.95s"/>
+<path d="M927 405V450" fill="none" stroke="#a99afb" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M927 405V450" fill="none" stroke="#a99afb" stroke-opacity=".75" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/><path class="flow" d="M927 405V450" fill="none" stroke="#a99afb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-0.5s"/>
+<path d="M961 450V405" fill="none" stroke="#a99afb" stroke-opacity=".15" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M961 450V405" fill="none" stroke="#a99afb" stroke-opacity=".75" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#violet)"/><path class="flow" d="M961 450V405" fill="none" stroke="#a99afb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 26" style="animation-delay:-1.1s"/>
+<!-- Compute -->
+<rect x="30" y="148" width="282" height="388" rx="18" fill="url(#card)" stroke="#2a4059" />
+<path d="M48 148H294" stroke="#69c9fa" stroke-opacity=".72" stroke-width="2"/>
+<text x="50" y="183" font-size="25" fill="#f4f8ff" font-weight="700" >Linux VPS</text>
+<text x="50" y="207" font-size="16" fill="#98afc8" font-weight="500" >4 production nodes</text>
+<g><rect x="50" y="222" width="104" height="54" rx="9" fill="url(#rack)" stroke="#344860" />
+<rect x="58" y="230" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 234h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="234" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.00s"/><rect x="58" y="243" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 247h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="247" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.17s"/><rect x="58" y="256" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 260h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="260" r="2.6" fill="#69c9fa" class="led" style="animation-delay:0.34s"/>
+</g><g><rect x="176" y="222" width="104" height="54" rx="9" fill="url(#rack)" stroke="#344860" />
+<rect x="184" y="230" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 234h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="234" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.33s"/><rect x="184" y="243" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 247h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="247" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.50s"/><rect x="184" y="256" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 260h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="260" r="2.6" fill="#69c9fa" class="led" style="animation-delay:0.67s"/>
+</g><g><rect x="50" y="287" width="104" height="54" rx="9" fill="url(#rack)" stroke="#344860" />
+<rect x="58" y="295" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 299h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="299" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.66s"/><rect x="58" y="308" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 312h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="312" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.83s"/><rect x="58" y="321" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M64 325h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="138" cy="325" r="2.6" fill="#69c9fa" class="led" style="animation-delay:1.00s"/>
+</g><g><rect x="176" y="287" width="104" height="54" rx="9" fill="url(#rack)" stroke="#344860" />
+<rect x="184" y="295" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 299h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="299" r="2.6" fill="#42e6b0" class="led" style="animation-delay:0.99s"/><rect x="184" y="308" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 312h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="312" r="2.6" fill="#42e6b0" class="led" style="animation-delay:1.16s"/><rect x="184" y="321" width="88" height="9" rx="2" fill="#0a1627" stroke="#26384a"/><path d="M190 325h17m4 0h8" stroke="#536780" stroke-width="1.4" stroke-linecap="round"/><circle cx="264" cy="325" r="2.6" fill="#69c9fa" class="led" style="animation-delay:1.33s"/>
+</g>
+<text x="50" y="359" font-size="16" fill="#d5e2f2" font-weight="600" >Go · Rust · Python · Node.js</text>
+<text x="50" y="379" font-size="14" fill="#98afc8" font-weight="500" >PM2 / Screen</text>
+<rect x="50" y="390" width="242" height="38" rx="10" fill="#143a38" stroke="#2b6d61" />
+<circle cx="64" cy="409" r="4" fill="#42e6b0"/>
+<text x="75" y="415" font-size="16" fill="#42e6b0" font-weight="700" >8 bots · Heartbeat v2</text>
+<rect x="50" y="445" width="242" height="38" rx="10" fill="#30274a" stroke="#584779" />
+<circle cx="64" cy="464" r="4" fill="#a99afb"/>
+<text x="75" y="470" font-size="16" fill="#a99afb" font-weight="700" >2 bots · KV status</text>
+<path d="M292 409H312V399" fill="none" stroke="#42e6b0" stroke-width="2" stroke-opacity=".8"/>
+<path d="M292 464H312" fill="none" stroke="#a99afb" stroke-width="2" stroke-opacity=".8"/>
+<!-- Deploy badge -->
+<rect x="421" y="111" width="228" height="34" rx="17" fill="#1b2a3e" stroke="#536780" />
+<g transform="translate(435 120)" stroke="#b1bed0" fill="none" stroke-width="1.7"><circle cx="3" cy="3" r="2.5"/><circle cx="3" cy="13" r="2.5"/><circle cx="13" cy="5" r="2.5"/><path d="M3 5v5m2-3c4 0 6 1 7 0"/></g>
+<text x="458" y="133" font-size="14" fill="#c6d5e6" font-weight="600" >GitHub → Worker deploy</text>
+<!-- Worker -->
+<rect x="383" y="152" width="305" height="102" rx="17" fill="url(#card)" stroke="#77553c" />
+<path d="M400 152H671" stroke="#ffad6b" stroke-opacity=".78" stroke-width="2"/>
+<g transform="translate(403 176)" fill="none" stroke="#ffad6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 35h36a10 10 0 0 0 0-20h-3a13 13 0 0 0-25-2A11 11 0 0 0 7 35Z"/><path d="M14 43h28m-25 7h16"/><circle cx="46" cy="44" r="2" fill="#ffad6b" stroke="none"/></g>
+<text x="460" y="192" font-size="22" fill="#f7f4ee" font-weight="750" >Cloudflare Workers</text>
+<text x="460" y="218" font-size="16" fill="#ffad6b" font-weight="500" >Authenticated heartbeat API</text>
+<!-- Data stores -->
+<text x="455" y="285" font-size="14" fill="#42e6b0" font-weight="750" text-anchor="middle">v2</text>
+<text x="615" y="285" font-size="14" fill="#a99afb" font-weight="750" text-anchor="middle">v1</text>
+<rect x="383" y="303" width="145" height="111" rx="15" fill="#102f31" stroke="#366a60" />
+<g transform="translate(397 320)" fill="none" stroke="#42e6b0" stroke-width="2"><ellipse cx="12" cy="5" rx="11" ry="4"/><path d="M1 5v15c0 6 22 6 22 0V5M1 12c0 6 22 6 22 0"/></g><text x="429" y="341" font-size="25" fill="#eefff9" font-weight="750" >D1</text>
+<text x="397" y="372" font-size="16" fill="#d2eae5" font-weight="550" >Heartbeat v2</text>
+<text x="397" y="395" font-size="15" fill="#42e6b0" font-weight="650" >3 min expiry</text>
+<rect x="543" y="303" width="145" height="111" rx="15" fill="#261e3d" stroke="#51436e" />
+<g transform="translate(557 320)" fill="none" stroke="#a99afb" stroke-width="2"><ellipse cx="12" cy="5" rx="11" ry="4"/><path d="M1 5v15c0 6 22 6 22 0V5M1 12c0 6 22 6 22 0"/></g><text x="589" y="341" font-size="25" fill="#f4eeff" font-weight="750" >KV</text>
+<text x="557" y="372" font-size="16" fill="#e1d8f6" font-weight="550" >Legacy status</text>
+<text x="557" y="395" font-size="15" fill="#a99afb" font-weight="650" >Maintenance</text>
+<!-- Resolution -->
+<rect x="383" y="460" width="305" height="76" rx="15" fill="url(#card)" stroke="#3d738b" />
+<text x="401" y="490" font-size="22" fill="#eef8ff" font-weight="740" >Hybrid status resolver</text>
+<text x="401" y="514" font-size="14" fill="#98afc8" font-weight="500" >Known health · unknown on missing data</text>
+<!-- Outputs -->
+<rect x="794" y="148" width="296" height="108" rx="17" fill="url(#card)" stroke="#2e5678" />
+<g transform="translate(815 168)" stroke="#69c9fa" fill="none" stroke-width="2.2"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="9" ry="18"/><path d="M2 20H38M6 10h28M6 30h28"/></g><text x="867" y="187" font-size="23" fill="#f4f8ff" font-weight="740" >Public status page</text>
+<text x="867" y="213" font-size="15" fill="#69c9fa" font-weight="500" >Refresh every minute</text>
+<path d="M815 238H1069" stroke="#2d4056" stroke-dasharray="4 4"/>
+<rect x="794" y="297" width="296" height="108" rx="17" fill="url(#card)" stroke="#2e5678" />
+<g transform="translate(815 318)" stroke="#69c9fa" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="19"/><path d="m7 19 26-11-5 24-9-7-5 4 1-8 13-9-15 7Z"/></g><text x="867" y="336" font-size="23" fill="#f4f8ff" font-weight="740" >Telegram channel</text>
+<text x="867" y="361" font-size="15" fill="#69c9fa" font-weight="500" >Edit existing message</text>
+<path d="M815 387H1069" stroke="#2d4056" stroke-dasharray="4 4"/>
+<text x="916" y="432" font-size="12" fill="#a99afb" font-weight="600" text-anchor="end">MTProto</text>
+<text x="973" y="432" font-size="12" fill="#a99afb" font-weight="600" >Edit</text>
+<rect x="794" y="450" width="296" height="86" rx="17" fill="url(#card)" stroke="#594b87" />
+<g transform="translate(814 472)" fill="none" stroke="#a99afb" stroke-width="2.3" stroke-linejoin="round"><path d="M18 0 24 13 38 19 24 25 18 38 12 25 0 19 12 13Z"/><path d="M38 0v10m-5-5h10" stroke-linecap="round"/></g><text x="867" y="480" font-size="22" fill="#f5f0ff" font-weight="740" >Premium reconciler</text>
+<text x="867" y="507" font-size="13" fill="#a99afb" font-weight="600" >Persistent FloodWait backoff</text>
+<!-- Footer -->
+<path d="M30 552H1090" stroke="#2b4058"/>
+<text x="30" y="575" font-size="13" fill="#8ca6bc" font-weight="500" >Illustrated signal flow · not live telemetry</text>
+<text x="1090" y="575" font-size="13" fill="#69c9fa" font-weight="600" text-anchor="end">Production status → darkangelbots.dev/estado</text>
+</svg>
