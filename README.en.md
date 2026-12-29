@@ -45,7 +45,9 @@ A network of Telegram bots covering moderation, music, games and social interact
 
 I designed and operate a distributed monitoring system across four Linux VPS instances. Heartbeat v2 health signals come from real application and Telegram connectivity checks, rather than relying solely on whether a process exists.
 
-![Animated Heartbeat v2 infrastructure map](assets/heartbeat-v2-en.svg)
+[![Animated Heartbeat v2 infrastructure map with public bot status](https://darkangelbots.dev/status-card.en.svg)](https://darkangelbots.dev/estado)
+
+*The lights illustrate the monitoring flow; bot states and the snapshot time are real public data. GitHub may display a cached copy.* [View static map](assets/heartbeat-v2-en.svg).
 
 | Metric | Implementation |
 |---|---|
