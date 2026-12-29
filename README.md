@@ -41,8 +41,65 @@ Red de bots de Telegram con moderación, música, juegos e interacción social. 
 
 > En varios bots la idea y el diseño son de otras personas del equipo; la programación y el servidor son míos. Puchu lo recibí ya creado y me encargo de su mantenimiento y mejoras.
 
+## Infraestructura en producción · Heartbeat v2
+
+Diseñé y mantengo un sistema de monitoreo distribuido en cuatro VPS Linux. Las señales de salud de Heartbeat v2 se basan en comprobaciones de la aplicación y su conectividad con Telegram, no únicamente en la existencia de un proceso.
+
+```mermaid
+flowchart TD
+    VPS["4 VPS Linux<br/>Go · Rust · Python · Node.js<br/>PM2 / Screen"]
+    V2["8 bots · Heartbeat v2"]
+    V1["2 bots · Estado desde KV"]
+    GIT["GitHub · cambios revisados"]
+    WORKER["Cloudflare Workers · API heartbeat"]
+    D1[("D1 · última observación válida")]
+    KV[("KV · sistema anterior + mantenimiento")]
+    STATE["Resolución híbrida de estado"]
+    WEB["Panel público de estado"]
+    CRON["Cron · publica solo cambios"]
+    TG["Telegram · mensaje fijado"]
+    EDITOR["Restauración de emojis Premium<br/>Mismo mensaje · espera ante límites"]
+
+    VPS --> V2
+    VPS --> V1
+    V2 --> WORKER
+    V1 --> WORKER
+    GIT -->|Despliegue automático| WORKER
+    WORKER -->|v2| D1
+    WORKER -->|v1| KV
+    D1 --> STATE
+    KV --> STATE
+    STATE --> WEB
+    STATE --> CRON
+    CRON --> TG
+    TG -->|"Evento de edición MTProto"| EDITOR
+    EDITOR -.-> TG
+
+    classDef runtime fill:#4338ca,stroke:#a5b4fc,color:#fff
+    classDef cloud fill:#9a3412,stroke:#fdba74,color:#fff
+    classDef data fill:#166534,stroke:#86efac,color:#fff
+    classDef output fill:#075985,stroke:#7dd3fc,color:#fff
+    classDef control fill:#374151,stroke:#9ca3af,color:#fff
+    class VPS,V2,V1 runtime
+    class WORKER,STATE,CRON cloud
+    class D1,KV data
+    class WEB,TG,EDITOR output
+    class GIT control
+```
+
+| Indicador | Implementación |
+|---|---|
+| Alcance del monitoreo | 10 bots en 4 VPS |
+| Heartbeat v2 | 8 bots migrados; 2 mantienen KV |
+| Caducidad v2 | 3 min (antes 45 min) |
+| Actualizaciones Telegram | Edición del mensaje existente solo ante cambios; cron de 2 min |
+
+**Fiabilidad:** heartbeats autenticados, escrituras atómicas en D1 con limitación de frecuencia, estado desconocido cuando faltan datos, mantenimiento prioritario y espera persistente ante FloodWait de Telegram. Una prueba controlada de desconexión y recuperación de Sayomi validó de extremo a extremo la web, el mensaje de Telegram y la restauración de emojis Premium. Los 3 minutos son el umbral de caducidad, no un tiempo garantizado de notificación. Durante la transición se conservan las señales anteriores para facilitar una reversión.
+
+**[Panel de estado en vivo](https://darkangelbots.dev/estado)**
+
 ## Lo más destacado
-- **Monitoreo propio en Cloudflare** (Workers, KV, D1, Cron) dentro del plan gratuito: heartbeat, detección de bucles de reinicio, historial de disponibilidad y [panel público](https://darkangelbots.dev/estado)
+- **Monitoreo propio en Cloudflare** (Workers, KV, D1, Cron): detección de bucles de reinicio, historial de disponibilidad y [panel público](https://darkangelbots.dev/estado)
 - **Datos consistentes:** transacciones en MongoDB, actualizaciones atómicas y bloqueos por usuario para evitar apuestas, anuncios y cuotas cobrados dos veces
 - **Seguridad en miniapps:** verificación HMAC del `initData` de Telegram y premios decididos siempre por el servidor
 - **Resiliencia:** respaldos automáticos, cierre ordenado y partidas que se retoman tras un reinicio
